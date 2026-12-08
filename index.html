@@ -161,23 +161,91 @@ footer ul{list-style:none;color:#999;font-size:12px;display:grid;gap:8px}
   </div>
 </div></section>
 <section class="section" id="products"><div class="container">
-  <div class="section-head"><div><div class="kicker">Selected for your ride</div><h2 class="section-title">FEATURED <span>PRODUCTS</span></h2><p class="section-sub">Sample products for the website preview.</p></div>
+  <div class="section-head"><div><div class="kicker">Selected for your ride</div><h2 class="section-title">FEATURED <span>PRODUCTS</span></h2><p class="section-sub">Live products loaded from the MOTOPARTS LK database.</p></div>
   <div class="products-toolbar"><select id="brandFilter" onchange="applyFilters()"><option value="">All brands</option><option>Honda</option><option>Yamaha</option><option>Bajaj</option><option>TVS</option><option>Hero</option><option>Suzuki</option><option>KTM</option></select><select id="categoryFilter" onchange="applyFilters()"><option value="">All categories</option><option>Brake</option><option>Engine</option><option>Electrical</option><option>Accessories</option></select></div></div>
   <div class="product-grid" id="productGrid">
-    <article class="product" data-name="motorcycle brake disc honda brake" data-brand="Honda" data-category="Brake"><div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=85" alt="Motorcycle brake disc"><span class="badge">FEATURED</span></div><div class="product-info"><div class="product-brand">HONDA • BRAKE SYSTEM</div><h3>Motorcycle Brake Disc</h3><div class="product-meta">Compatibility: confirm with seller</div><div class="product-bottom"><div class="price">Rs. 3,500</div><button class="add-btn" onclick="addToCart('Motorcycle Brake Disc',3500)">ADD TO CART</button></div></div></article>
-    <article class="product" data-name="motorcycle helmet accessory yamaha" data-brand="Yamaha" data-category="Accessories"><div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=700&q=85" alt="Motorcycle accessory"><span class="badge">POPULAR</span></div><div class="product-info"><div class="product-brand">YAMAHA • ACCESSORIES</div><h3>Motorcycle Accessory</h3><div class="product-meta">Compatibility: confirm with seller</div><div class="product-bottom"><div class="price">Rs. 2,500</div><button class="add-btn" onclick="addToCart('Motorcycle Accessory',2500)">ADD TO CART</button></div></div></article>
-    <article class="product" data-name="motorcycle engine part bajaj engine" data-brand="Bajaj" data-category="Engine"><div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=700&q=85" alt="Motorcycle engine part"><span class="badge">FEATURED</span></div><div class="product-info"><div class="product-brand">BAJAJ • ENGINE PARTS</div><h3>Motorcycle Engine Part</h3><div class="product-meta">Compatibility: confirm with seller</div><div class="product-bottom"><div class="price">Rs. 4,500</div><button class="add-btn" onclick="addToCart('Motorcycle Engine Part',4500)">ADD TO CART</button></div></div></article>
-    <article class="product" data-name="motorcycle parts set tvs accessories" data-brand="TVS" data-category="Accessories"><div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1558980394-0c4b7e4e1fdd?auto=format&fit=crop&w=700&q=85" alt="Motorcycle parts set"><span class="badge">NEW</span></div><div class="product-info"><div class="product-brand">TVS • ACCESSORIES</div><h3>Motorcycle Parts Set</h3><div class="product-meta">Compatibility: confirm with seller</div><div class="product-bottom"><div class="price">Rs. 5,000</div><button class="add-btn" onclick="addToCart('Motorcycle Parts Set',5000)">ADD TO CART</button></div></div></article>
-    <div class="empty-state" id="emptyState">No demo products match your search. Try another keyword or filter.</div>
+    <div style="color:#aaa;padding:28px;grid-column:1/-1;text-align:center" id="loadingProducts">Loading products...</div>
+    <div class="empty-state" id="emptyState">No active products found. Please check back soon.</div>
   </div>
 </div></section>
 <section class="section" id="seller"><div class="container"><div class="seller-banner"><div><div class="kicker">Grow with us</div><h2>ARE YOU A MOTORCYCLE PARTS SELLER?</h2><p>Join the MOTOPARTS LK partner network and connect your shop with customers looking for motorcycle spare parts.</p></div><a class="btn" href="mailto:motopartslk@example.com?subject=Partner%20Shop%20Enquiry">PARTNER ENQUIRY →</a></div></div></section>
 </main>
-<footer><div class="container"><div class="footer-grid"><div class="footer-about"><div class="logo"><span style="color:#fff">MOTO</span><span>PARTS</span> LK</div><p>Your motorcycle parts marketplace. Discover parts from partner shops, starting in Badulla and growing across Sri Lanka.</p></div><div><h4>EXPLORE</h4><ul><li><a href="#brands">Bike Brands</a></li><li><a href="#categories">Categories</a></li><li><a href="#products">Featured Products</a></li></ul></div><div><h4>PARTNER WITH US</h4><ul><li><a href="#seller">Become a Seller</a></li><li><a href="mailto:motopartslk@example.com">Contact</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 MOTOPARTS LK. All rights reserved.</span><span>Independent marketplace preview • Demo products only</span></div></div></footer>
+<footer><div class="container"><div class="footer-grid"><div class="footer-about"><div class="logo"><span style="color:#fff">MOTO</span><span>PARTS</span> LK</div><p>Your motorcycle parts marketplace. Discover parts from partner shops, starting in Badulla and growing across Sri Lanka.</p></div><div><h4>EXPLORE</h4><ul><li><a href="#brands">Bike Brands</a></li><li><a href="#categories">Categories</a></li><li><a href="#products">Featured Products</a></li></ul></div><div><h4>PARTNER WITH US</h4><ul><li><a href="#seller">Become a Seller</a></li><li><a href="mailto:motopartslk@example.com">Contact</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 MOTOPARTS LK. All rights reserved.</span><span>Motorcycle spare parts marketplace • Sri Lanka</span></div></div></footer>
 <div class="toast" id="toast"></div>
 <div class="cart-panel" id="cartPanel" onclick="if(event.target===this)closeCart()"><div class="cart-drawer"><div class="cart-head"><h3>YOUR CART</h3><button class="close-btn" onclick="closeCart()">✕</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total"><span>Subtotal</span><span id="cartTotal">Rs. 0</span></div><p class="cart-note">Demo cart only. Checkout and real orders will be connected in a later step.</p></div></div>
 <script>
+// Supabase browser configuration. Publishable keys are designed for client-side use;
+// database access is restricted by Row Level Security policies.
+const SUPABASE_URL = 'https://ellerkiedctedulkndcn.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_umUJ-4Lz8D2Mco6nV5MWGw_DxxAukKD';
+const PRODUCT_IMAGE_BUCKET = 'product-images';
 let cart=[];
+let allProducts=[];
+
+function productImageUrl(value){
+  if(!value) return 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80';
+  if(/^https?:\/\//i.test(value)) return value;
+  const clean=value.replace(/^\/+/, '');
+  return `${SUPABASE_URL}/storage/v1/object/public/${PRODUCT_IMAGE_BUCKET}/${clean.split('/').map(encodeURIComponent).join('/')}`;
+}
+
+async function loadProducts(){
+  const loading=document.getElementById('loadingProducts');
+  const empty=document.getElementById('emptyState');
+  try{
+    const response=await fetch(`${SUPABASE_URL}/rest/v1/product?select=id,name,brand,category,description,price,stock,image_url,is_active&is_active=eq.true&order=id.desc`,{
+      headers:{'apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':`Bearer ${SUPABASE_PUBLISHABLE_KEY}`}
+    });
+    if(!response.ok){
+      const detail=await response.text();
+      throw new Error(`Supabase request failed (${response.status}). ${detail}`);
+    }
+    allProducts=await response.json();
+    renderProducts(allProducts);
+  }catch(error){
+    console.error('MOTOPARTS LK product loading error:',error);
+    loading.textContent='Could not load products. Please try again later.';
+    notify('Unable to connect to the products database.');
+  }
+}
+
+function renderProducts(products){
+  const grid=document.getElementById('productGrid');
+  const loading=document.getElementById('loadingProducts');
+  const empty=document.getElementById('emptyState');
+  loading.style.display='none';
+  grid.querySelectorAll('.product').forEach(card=>card.remove());
+  products.forEach(product=>{
+    const name=String(product.name||'Unnamed product');
+    const brand=String(product.brand||'Other');
+    const category=String(product.category||'Other');
+    const price=Number(product.price||0);
+    const description=String(product.description||'Contact the seller for compatibility details.');
+    const card=document.createElement('article');
+    card.className='product';
+    card.dataset.name=`${name} ${brand} ${category} ${description}`.toLowerCase();
+    card.dataset.brand=brand;
+    card.dataset.category=category;
+    const image=document.createElement('div');
+    image.className='product-image';
+    const img=document.createElement('img');
+    img.loading='lazy'; img.src=productImageUrl(product.image_url); img.alt=name;
+    img.onerror=()=>{img.onerror=null;img.src='https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80'};
+    image.appendChild(img);
+    const info=document.createElement('div'); info.className='product-info';
+    const brandLine=document.createElement('div'); brandLine.className='product-brand'; brandLine.textContent=`${brand} • ${category}`;
+    const title=document.createElement('h3'); title.textContent=name;
+    const meta=document.createElement('div'); meta.className='product-meta'; meta.textContent=description;
+    const bottom=document.createElement('div'); bottom.className='product-bottom';
+    const priceEl=document.createElement('div'); priceEl.className='price'; priceEl.textContent=`Rs. ${price.toLocaleString('en-LK')}`;
+    const button=document.createElement('button'); button.className='add-btn'; button.textContent='ADD TO CART';
+    button.addEventListener('click',()=>addToCart(name,price));
+    bottom.append(priceEl,button); info.append(brandLine,title,meta,bottom); card.append(image,info); grid.insertBefore(card,empty);
+  });
+  empty.style.display=products.length?'none':'block';
+  applyFilters();
+}
+
 function notify(message){const t=document.getElementById('toast');t.textContent=message;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300)}
 function addToCart(name,price){cart.push({name,price});document.getElementById('cartCount').textContent=cart.length;notify(name+' added to cart');}
 function openCart(){renderCart();document.getElementById('cartPanel').classList.add('open')}
@@ -185,11 +253,12 @@ function closeCart(){document.getElementById('cartPanel').classList.remove('open
 function renderCart(){const box=document.getElementById('cartItems');box.innerHTML='';if(!cart.length){box.innerHTML='<p style="color:#999;font-size:13px;padding:20px 0">Your cart is empty.</p>'}cart.forEach((item,i)=>{const row=document.createElement('div');row.className='cart-line';row.innerHTML='<div><strong>'+escapeHTML(item.name)+'</strong><br><span style="color:#aaa">Rs. '+item.price.toLocaleString()+'</span></div><button onclick="removeItem('+i+')">REMOVE</button>';box.appendChild(row)});document.getElementById('cartTotal').textContent='Rs. '+cart.reduce((s,x)=>s+x.price,0).toLocaleString()}
 function removeItem(i){cart.splice(i,1);document.getElementById('cartCount').textContent=cart.length;renderCart()}
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function applyFilters(){const term=(document.getElementById('searchInput').value||'').trim().toLowerCase();const brand=document.getElementById('brandFilter').value;const category=document.getElementById('categoryFilter').value;let shown=0;document.querySelectorAll('.product').forEach(p=>{const ok=(!term||p.dataset.name.includes(term))&&(!brand||p.dataset.brand===brand)&&(!category||p.dataset.category===category);p.style.display=ok?'':'none';if(ok)shown++});document.getElementById('emptyState').style.display=shown?'none':'block'}
+function applyFilters(){const term=(document.getElementById('searchInput').value||'').trim().toLowerCase();const brand=document.getElementById('brandFilter').value;const category=document.getElementById('categoryFilter').value;let shown=0;document.querySelectorAll('#productGrid .product').forEach(p=>{const ok=(!term||p.dataset.name.includes(term))&&(!brand||p.dataset.brand===brand)&&(!category||p.dataset.category===category);p.style.display=ok?'':'none';if(ok)shown++});document.getElementById('emptyState').style.display=shown?'none':'block'}
 function searchProducts(){applyFilters();document.getElementById('products').scrollIntoView({behavior:'smooth'})}
 function filterBrand(brand,button){document.querySelectorAll('.brand').forEach(b=>b.classList.remove('active'));button.classList.add('active');document.getElementById('brandFilter').value=brand;applyFilters();document.getElementById('products').scrollIntoView({behavior:'smooth'})}
 function filterCategory(category){document.getElementById('categoryFilter').value=category;applyFilters()}
 function toggleMenu(){document.getElementById('mainNav').classList.toggle('open')}
+document.addEventListener('DOMContentLoaded',loadProducts);
 let sinhala=false;
 function changeLanguage(){sinhala=!sinhala;document.getElementById('languageBtn').textContent=sinhala?'English':'සිංහල';document.getElementById('heroTitle').innerHTML=sinhala?'ඔබේ <span>යතුරුපැදියට</span> නිවැරදි PARTS සොයන්න.':'FIND YOUR <span>PERFECT</span> PARTS.';document.getElementById('heroDescription').textContent=sinhala?'විශ්වාසදායක හවුල්කාර වෙළඳසැල්වලින් ඔබේ යතුරුපැදියට අවශ්‍ය අමතර කොටස් සොයාගන්න.':'Discover quality motorcycle spare parts from trusted partner shops. Find the right parts for your ride, all in one place.';document.getElementById('shopButton').innerHTML=sinhala?'භාණ්ඩ සොයන්න <span>→</span>':'EXPLORE PRODUCTS <span>→</span>';document.getElementById('searchInput').placeholder=sinhala?'අවශ්‍ය අමතර කොටස සොයන්න...':'Search motorcycle spare parts...'}
 </script>
