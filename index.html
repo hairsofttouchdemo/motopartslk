@@ -239,7 +239,7 @@ function renderProducts(products){
     const bottom=document.createElement('div'); bottom.className='product-bottom';
     const priceEl=document.createElement('div'); priceEl.className='price'; priceEl.textContent=`Rs. ${price.toLocaleString('en-LK')}`;
     const button=document.createElement('button'); button.className='add-btn'; button.textContent='ADD TO CART';
-    button.addEventListener('click',()=>addToCart(name,price));
+   button.addEventListener('click',()=>addToCart(product.id,name,price,product.stock));
     bottom.append(priceEl,button); info.append(brandLine,title,meta,bottom); card.append(image,info); grid.insertBefore(card,empty);
   });
   empty.style.display=products.length?'none':'block';
@@ -247,7 +247,28 @@ function renderProducts(products){
 }
 
 function notify(message){const t=document.getElementById('toast');t.textContent=message;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300)}
-function addToCart(name,price){cart.push({name,price});document.getElementById('cartCount').textContent=cart.length;notify(name+' added to cart');}
+function addToCart(id,name,price,stock){
+  const existing=cart.find(item=>item.id===id);
+
+  if(existing){
+    if(existing.quantity>=stock){
+      notify('Available stock limit reached.');
+      return;
+    }
+    existing.quantity++;
+  }else{
+    if(stock<=0){
+      notify('This product is out of stock.');
+      return;
+    }
+    cart.push({id,name,price,stock,quantity:1});
+  }
+
+  document.getElementById('cartCount').textContent=
+    cart.reduce((total,item)=>total+item.quantity,0);
+
+  notify(name+' added to cart');
+}
 function openCart(){renderCart();document.getElementById('cartPanel').classList.add('open')}
 function closeCart(){document.getElementById('cartPanel').classList.remove('open')}
 function renderCart(){const box=document.getElementById('cartItems');box.innerHTML='';if(!cart.length){box.innerHTML='<p style="color:#999;font-size:13px;padding:20px 0">Your cart is empty.</p>'}cart.forEach((item,i)=>{const row=document.createElement('div');row.className='cart-line';row.innerHTML='<div><strong>'+escapeHTML(item.name)+'</strong><br><span style="color:#aaa">Rs. '+item.price.toLocaleString()+'</span></div><button onclick="removeItem('+i+')">REMOVE</button>';box.appendChild(row)});document.getElementById('cartTotal').textContent='Rs. '+cart.reduce((s,x)=>s+x.price,0).toLocaleString()}
