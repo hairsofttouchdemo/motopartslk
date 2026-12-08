@@ -54,6 +54,34 @@ async function showDashboard(user){
   message('adminStatus','Administrator access confirmed.');
   await loadProducts();
 }
+  $('loginBtn').onclick=async()=>{
+  const email=$('email').value.trim();
+  const password=$('password').value;
+
+  if(!email||!password){
+    message('authStatus','Please enter email and password.');
+    return;
+  }
+
+  message('authStatus','Signing in...');
+  $('loginBtn').disabled=true;
+
+  try{
+    const {data,error}=await db.auth.signInWithPassword({email,password});
+
+    if(error){
+      message('authStatus','Login failed: '+error.message);
+      return;
+    }
+
+    await showDashboard(data.user);
+
+  }catch(err){
+    message('authStatus','Error: '+err.message);
+  }finally{
+    $('loginBtn').disabled=false;
+  }
+};
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
 $('resetBtn').onclick=resetForm;
 function resetForm(){['productId','name','brand','category','price','description','imageUrl'].forEach(id=>$(id).value='');$('stock').value='0';$('active').checked=true;$('imageFile').value='';$('formTitle').textContent='Add product'}
