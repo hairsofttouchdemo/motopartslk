@@ -24,8 +24,36 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 function message(id,text){$(id).textContent=text}
 async function checkSession(){const {data:{session}}=await db.auth.getSession();if(session)await showDashboard(session.user)}
-async function showDashboard(user){$('authPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');message('adminStatus','Signed in as '+user.email+'. Checking administrator access...');const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();if(error||!data){$('dashboard').classList.add('hidden');$('authPanel').classList.remove('hidden');$('logoutBtn').classList.add('hidden');message('authStatus','This account is not authorized as an administrator. Add its User ID to public.admin_users using the SQL instructions.\nUser ID: '+user.id);return}message('adminStatus','Administrator access confirmed.');await loadProducts()}
-$('loginBtn').onclick=async()=>{message('authStatus','Signing in...');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){message('authStatus',error.message);return}await showDashboard(data.user)};
+async function showDashboard(user){
+  $('authPanel').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+  $('logoutBtn').classList.remove('hidden');
+
+  message('adminStatus','Checking administrator access...');
+
+  const { data: isAdmin, error } = await db.rpc('is_admin');
+
+  if(error){
+    $('dashboard').classList.add('hidden');
+    $('authPanel').classList.remove('hidden');
+    $('logoutBtn').classList.add('hidden');
+    message('authStatus','Admin verification failed: ' + error.message);
+    await db.auth.signOut();
+    return;
+  }
+
+  if(isAdmin !== true){
+    $('dashboard').classList.add('hidden');
+    $('authPanel').classList.remove('hidden');
+    $('logoutBtn').classList.add('hidden');
+    message('authStatus','This account is not authorized as an administrator.');
+    await db.auth.signOut();
+    return;
+  }
+
+  message('adminStatus','Administrator access confirmed.');
+  await loadProducts();
+}
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
 $('resetBtn').onclick=resetForm;
 function resetForm(){['productId','name','brand','category','price','description','imageUrl'].forEach(id=>$(id).value='');$('stock').value='0';$('active').checked=true;$('imageFile').value='';$('formTitle').textContent='Add product'}
