@@ -398,11 +398,111 @@ footer {
 const CART_KEY = 'motoparts_cart';
 
 let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    // SUPABASE CONFIGURATION
+
+const SUPABASE_URL = 'https://ellerkiedctedulkndcn.supabase.co';
+
+const SUPABASE_KEY = 'sb_publishable_umUJ-4Lz8D2Mco6nV5MWGw_DxxAukKD';
 
 function money(value) {
     return 'Rs. ' + Number(value).toLocaleString('en-LK');
 }
+// SUBMIT ORDER TO SUPABASE
 
+async function submitOrder() {
+
+    const button = document.getElementById('placeOrderBtn');
+
+    if (!cart.length) {
+        alert('Your cart is empty!');
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'PROCESSING...';
+
+    try {
+
+        const customerName = document.getElementById('customerName').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const address = document.getElementById('address').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const district = document.getElementById('district').value.trim();
+
+        const total = cart.reduce(
+            (sum, item) => sum + Number(item.price) * Number(item.quantity),
+            0
+        );
+
+        const orderItems = cart.map(item => ({
+            product_id: item.id,
+            product_name: item.name,
+            quantity: item.quantity,
+            unit_price: Number(item.price),
+            line_total: Number(item.price) * Number(item.quantity)
+        }));
+
+        const response = await fetch(
+            `${SUPABASE_URL}/rest/v1/orders`,
+            {
+                method: 'POST',
+
+                headers: {
+                    'apikey': SUPABASE_KEY,
+                    'Content-Type': 'application/json',
+                   'Prefer': 'return=minimal'
+                },
+
+                body: JSON.stringify({
+                    customer_name: customerName,
+                    phone: phone,
+                    email: email || null,
+                    address: `${address}, ${city}, ${district}`,
+                    total_amount: total,
+                    order_status: 'pending',
+                    payment_method: 'Cash on Delivery',
+                    order_items: orderItems
+                })
+            }
+        );
+
+      const responseText = await response.text();
+
+if (!response.ok) {
+
+    let errorMessage = 'Order submission failed.';
+
+    try {
+        const result = JSON.parse(responseText);
+        errorMessage = result.message || errorMessage;
+    } catch (e) {}
+
+    throw new Error(errorMessage);
+}
+
+        localStorage.removeItem(CART_KEY);
+
+        cart = [];
+
+        alert(
+    'ORDER PLACED SUCCESSFULLY!\n\n' +
+    'Thank you for shopping with MotoPartsLK!'
+);
+
+        window.location.href = 'index.html';
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert('Order failed: ' + error.message);
+
+        button.disabled = false;
+        button.textContent = 'PLACE ORDER →';
+
+    }
+}
 function renderOrder() {
 
     const box = document.getElementById('orderItems');
@@ -462,17 +562,13 @@ function renderOrder() {
 
 }
 
-document.getElementById('checkoutForm').addEventListener('submit', function(event) {
+document.getElementById('checkoutForm').addEventListener('submit', async function(event) {
 
     event.preventDefault();
 
-    if (!cart.length) {
-        alert('Your cart is empty!');
-        return;
-    }
+    if (!this.reportValidity()) return;
 
-    alert('Checkout form is ready. Order submission will be connected to Supabase in the next step.');
-
+    await submitOrder();
 });
 
 renderOrder();
