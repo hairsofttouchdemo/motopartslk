@@ -450,7 +450,20 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 let sinhala=false;
 function changeLanguage(){sinhala=!sinhala;document.getElementById('languageBtn').textContent=sinhala?'English':'සිංහල';document.getElementById('heroTitle').innerHTML=sinhala?'ඔබේ <span>යතුරුපැදියට</span> නිවැරදි PARTS සොයන්න.':'FIND YOUR <span>PERFECT</span> PARTS.';document.getElementById('heroDescription').textContent=sinhala?'විශ්වාසදායක හවුල්කාර වෙළඳසැල්වලින් ඔබේ යතුරුපැදියට අවශ්‍ය අමතර කොටස් සොයාගන්න.':'Discover quality motorcycle spare parts from trusted partner shops. Find the right parts for your ride, all in one place.';document.getElementById('shopButton').innerHTML=sinhala?'භාණ්ඩ සොයන්න <span>→</span>':'EXPLORE PRODUCTS <span>→</span>';document.getElementById('searchInput').placeholder=sinhala?'අවශ්‍ය අමතර කොටස සොයන්න...':'Search motorcycle spare parts...'}
-function goToCheckout() {
+// OPEN SHOPPING CART
+function openCart() {
+    renderCart();
+
+    document.getElementById('cartPanel')
+        .classList.add('open');
+}
+
+// CLOSE SHOPPING CART
+function closeCart() {
+    document.getElementById('cartPanel')
+        .classList.remove('open');
+}
+    function goToCheckout() {
 
     if (!cart.length) {
         notify('Your cart is empty!');
