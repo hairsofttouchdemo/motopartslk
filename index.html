@@ -108,6 +108,13 @@ footer ul{list-style:none;color:#999;font-size:12px;display:grid;gap:8px}
 @media(max-width:950px){.nav{gap:14px}.nav a{font-size:11px}.brand-grid{grid-template-columns:repeat(4,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.topbar{display:none}.header-main{min-height:70px;gap:12px}.logo{font-size:21px}.nav{display:none;position:absolute;top:69px;left:0;right:0;background:#0b0b0b;border-bottom:1px solid #333;padding:18px 5%;flex-direction:column;align-items:flex-start}.nav.open{display:flex}.mobile-menu{display:block}.search-row{display:block}.header-main>.searchbox{display:none}.header-actions{margin-left:auto}.lang-btn{padding:9px 10px;font-size:11px}.icon-btn{padding:9px 11px}.hero{min-height:490px;background-position:58% center}.hero-content{padding:65px 0}.hero h1{letter-spacing:-2px}.hero p{font-size:14px}.trust-grid{grid-template-columns:repeat(2,1fr);gap:18px 8px}.trust-item{justify-content:flex-start;font-size:10px}.section{padding:55px 0}.brand-grid{grid-template-columns:repeat(4,1fr);gap:9px}.brand{min-height:76px;font-size:11px}.category-grid{grid-template-columns:repeat(2,1fr);gap:10px}.category{min-height:130px;padding:16px}.product-grid{gap:10px}.product-image{height:135px}.product-info{padding:11px}.product h3{font-size:12px}.price{font-size:14px}.add-btn{padding:8px;font-size:9px}.section-head{align-items:flex-start;flex-direction:column}.seller-banner{padding:25px;align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr 1fr}.footer-about{grid-column:1/-1}}
 @media(max-width:390px){.logo{font-size:18px}.header-actions{gap:5px}.brand-grid{grid-template-columns:repeat(2,1fr)}.product-bottom{align-items:flex-start;flex-direction:column}.add-btn{width:100%}}
+.checkout-btn {
+    width: 100%;
+    margin-top: 20px;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
 </style>
 </head>
 <body>
@@ -172,15 +179,31 @@ footer ul{list-style:none;color:#999;font-size:12px;display:grid;gap:8px}
 </main>
 <footer><div class="container"><div class="footer-grid"><div class="footer-about"><div class="logo"><span style="color:#fff">MOTO</span><span>PARTS</span> LK</div><p>Your motorcycle parts marketplace. Discover parts from partner shops, starting in Badulla and growing across Sri Lanka.</p></div><div><h4>EXPLORE</h4><ul><li><a href="#brands">Bike Brands</a></li><li><a href="#categories">Categories</a></li><li><a href="#products">Featured Products</a></li></ul></div><div><h4>PARTNER WITH US</h4><ul><li><a href="#seller">Become a Seller</a></li><li><a href="mailto:motopartslk@example.com">Contact</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 MOTOPARTS LK. All rights reserved.</span><span>Motorcycle spare parts marketplace • Sri Lanka</span></div></div></footer>
 <div class="toast" id="toast"></div>
-<div class="cart-panel" id="cartPanel" onclick="if(event.target===this)closeCart()"><div class="cart-drawer"><div class="cart-head"><h3>YOUR CART</h3><button class="close-btn" onclick="closeCart()">✕</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total"><span>Subtotal</span><span id="cartTotal">Rs. 0</span></div><p class="cart-note">Demo cart only. Checkout and real orders will be connected in a later step.</p></div></div>
+<div class="cart-panel" id="cartPanel" onclick="if(event.target===this)closeCart()"><div class="cart-drawer"><div class="cart-head"><h3>YOUR CART</h3><button class="close-btn" onclick="closeCart()">✕</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total"><span>Subtotal</span><span id="cartTotal">Rs. 0</span></div><button class="btn checkout-btn" onclick="goToCheckout()">
+    PROCEED TO CHECKOUT →
+</button><p class="cart-note">Demo cart only. Checkout and real orders will be connected in a later step.</p></div></div>
 <script>
 // Supabase browser configuration. Publishable keys are designed for client-side use;
 // database access is restricted by Row Level Security policies.
 const SUPABASE_URL = 'https://ellerkiedctedulkndcn.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_umUJ-4Lz8D2Mco6nV5MWGw_DxxAukKD';
 const PRODUCT_IMAGE_BUCKET = 'product-images';
-let cart=[];
-let allProducts=[];
+// SHOPPING CART STORAGE
+
+let cart = JSON.parse(localStorage.getItem('motoparts_cart') || '[]');
+let allProducts = [];
+
+function saveCart() {
+    localStorage.setItem('motoparts_cart', JSON.stringify(cart));
+}
+
+function updateCartCount() {
+    const count = cart.reduce(
+        (total, item) => total + item.quantity, 0
+    );
+
+    document.getElementById('cartCount').textContent = count;
+}
 
 function productImageUrl(value){
   if(!value) return 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80';
@@ -247,41 +270,198 @@ function renderProducts(products){
 }
 
 function notify(message){const t=document.getElementById('toast');t.textContent=message;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300)}
-function addToCart(id,name,price,stock){
-  const existing=cart.find(item=>item.id===id);
+// ===================================
+// MOTOPARTSLK - SHOPPING CART ENGINE
+// ===================================
 
-  if(existing){
-    if(existing.quantity>=stock){
-      notify('Available stock limit reached.');
-      return;
+function addToCart(id, name, price, stock) {
+
+    const existing = cart.find(item => item.id === id);
+
+    const availableStock = Number(stock ?? 0);
+
+    if (availableStock <= 0) {
+        notify('This product is out of stock.');
+        return;
     }
-    existing.quantity++;
-  }else{
-    if(stock<=0){
-      notify('This product is out of stock.');
-      return;
+
+    if (existing) {
+
+        if (existing.quantity >= availableStock) {
+            notify('Available stock limit reached.');
+            return;
+        }
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+            id,
+            name,
+            price: Number(price),
+            stock: availableStock,
+            quantity: 1
+        });
+
     }
-    cart.push({id,name,price,stock,quantity:1});
-  }
 
-  document.getElementById('cartCount').textContent=
-    cart.reduce((total,item)=>total+item.quantity,0);
+    saveCart();
+    updateCartCount();
 
-  notify(name+' added to cart');
+    notify(name + ' added to cart');
 }
-function openCart(){renderCart();document.getElementById('cartPanel').classList.add('open')}
-function closeCart(){document.getElementById('cartPanel').classList.remove('open')}
-function renderCart(){const box=document.getElementById('cartItems');box.innerHTML='';if(!cart.length){box.innerHTML='<p style="color:#999;font-size:13px;padding:20px 0">Your cart is empty.</p>'}cart.forEach((item,i)=>{const row=document.createElement('div');row.className='cart-line';row.innerHTML='<div><strong>'+escapeHTML(item.name)+'</strong><br><span style="color:#aaa">Rs. '+item.price.toLocaleString()+'</span></div><button onclick="removeItem('+i+')">REMOVE</button>';box.appendChild(row)});document.getElementById('cartTotal').textContent='Rs. '+cart.reduce((s,x)=>s+x.price,0).toLocaleString()}
-function removeItem(i){cart.splice(i,1);document.getElementById('cartCount').textContent=cart.length;renderCart()}
+
+
+// RENDER CART
+
+function renderCart() {
+
+    const box = document.getElementById('cartItems');
+
+    box.innerHTML = '';
+
+    if (!cart.length) {
+
+        box.innerHTML = `
+            <p style="color:#999;font-size:13px;padding:20px 0">
+                Your cart is empty.
+            </p>
+        `;
+
+    }
+
+    cart.forEach((item, index) => {
+
+        const row = document.createElement('div');
+
+        row.className = 'cart-line';
+
+        row.innerHTML = `
+
+            <div style="flex:1">
+
+                <strong>${escapeHTML(item.name)}</strong>
+
+                <br>
+
+                <span style="color:#aaa">
+                    Rs. ${item.price.toLocaleString('en-LK')}
+                </span>
+
+                <div style="display:flex;align-items:center;gap:12px;margin-top:12px">
+
+                    <button onclick="updateQuantity(${index},-1)"
+                    style="background:#292929;color:white;border:0;padding:5px 11px;border-radius:4px">
+                        −
+                    </button>
+
+                    <strong>${item.quantity}</strong>
+
+                    <button onclick="updateQuantity(${index},1)"
+                    style="background:#292929;color:white;border:0;padding:5px 11px;border-radius:4px">
+                        +
+                    </button>
+
+                </div>
+
+                <div style="color:#ed1c24;margin-top:8px;font-weight:800">
+                    Rs. ${(item.price * item.quantity).toLocaleString('en-LK')}
+                </div>
+
+            </div>
+
+            <button onclick="removeItem(${index})">
+                REMOVE
+            </button>
+
+        `;
+
+        box.appendChild(row);
+
+    });
+
+    const total = cart.reduce(
+        (sum, item) => sum + (item.price * item.quantity), 0
+    );
+
+    document.getElementById('cartTotal').textContent =
+        'Rs. ' + total.toLocaleString('en-LK');
+
+}
+
+
+// UPDATE QUANTITY
+
+function updateQuantity(index, change) {
+
+    const item = cart[index];
+
+    if (!item) return;
+
+    const newQuantity = item.quantity + change;
+
+    if (newQuantity <= 0) {
+        removeItem(index);
+        return;
+    }
+
+    if (newQuantity > item.stock) {
+        notify('Available stock limit reached.');
+        return;
+    }
+
+    item.quantity = newQuantity;
+
+    saveCart();
+
+    updateCartCount();
+
+    renderCart();
+
+}
+
+
+// REMOVE PRODUCT
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    saveCart();
+
+    updateCartCount();
+
+    renderCart();
+
+}
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function applyFilters(){const term=(document.getElementById('searchInput').value||'').trim().toLowerCase();const brand=document.getElementById('brandFilter').value;const category=document.getElementById('categoryFilter').value;let shown=0;document.querySelectorAll('#productGrid .product').forEach(p=>{const ok=(!term||p.dataset.name.includes(term))&&(!brand||p.dataset.brand===brand)&&(!category||p.dataset.category===category);p.style.display=ok?'':'none';if(ok)shown++});document.getElementById('emptyState').style.display=shown?'none':'block'}
 function searchProducts(){applyFilters();document.getElementById('products').scrollIntoView({behavior:'smooth'})}
 function filterBrand(brand,button){document.querySelectorAll('.brand').forEach(b=>b.classList.remove('active'));button.classList.add('active');document.getElementById('brandFilter').value=brand;applyFilters();document.getElementById('products').scrollIntoView({behavior:'smooth'})}
 function filterCategory(category){document.getElementById('categoryFilter').value=category;applyFilters()}
 function toggleMenu(){document.getElementById('mainNav').classList.toggle('open')}
-document.addEventListener('DOMContentLoaded',loadProducts);
+document.addEventListener('DOMContentLoaded', () => {
+
+    updateCartCount();
+
+    loadProducts();
+
+});
 let sinhala=false;
 function changeLanguage(){sinhala=!sinhala;document.getElementById('languageBtn').textContent=sinhala?'English':'සිංහල';document.getElementById('heroTitle').innerHTML=sinhala?'ඔබේ <span>යතුරුපැදියට</span> නිවැරදි PARTS සොයන්න.':'FIND YOUR <span>PERFECT</span> PARTS.';document.getElementById('heroDescription').textContent=sinhala?'විශ්වාසදායක හවුල්කාර වෙළඳසැල්වලින් ඔබේ යතුරුපැදියට අවශ්‍ය අමතර කොටස් සොයාගන්න.':'Discover quality motorcycle spare parts from trusted partner shops. Find the right parts for your ride, all in one place.';document.getElementById('shopButton').innerHTML=sinhala?'භාණ්ඩ සොයන්න <span>→</span>':'EXPLORE PRODUCTS <span>→</span>';document.getElementById('searchInput').placeholder=sinhala?'අවශ්‍ය අමතර කොටස සොයන්න...':'Search motorcycle spare parts...'}
+function goToCheckout() {
+
+    if (!cart.length) {
+        notify('Your cart is empty!');
+        return;
+    }
+
+    saveCart();
+
+    window.location.href = 'checkout.html';
+
+}
 </script>
 </body>
 </html>
