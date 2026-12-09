@@ -1,0 +1,483 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Checkout | MotoPartsLK</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090909;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+}
+
+header {
+    padding: 22px 7%;
+    border-bottom: 1px solid #252525;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: #ed1c24;
+}
+
+.back-link {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 55px auto;
+    padding: 0 20px;
+}
+
+.page-title {
+    margin-bottom: 35px;
+}
+
+.page-title h1 {
+    font-size: 34px;
+    font-weight: 900;
+}
+
+.page-title p {
+    color: #888;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.3fr .8fr;
+    gap: 30px;
+}
+
+.box {
+    background: #111;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 22px;
+}
+
+.box h2 {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    color: #bbb;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+input, textarea {
+    width: 100%;
+    background: #090909;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 14px;
+    color: white;
+    font-family: inherit;
+    outline: none;
+    font-size: 13px;
+}
+
+input:focus, textarea:focus {
+    border-color: #ed1c24;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.payment-option {
+    background: #090909;
+    border: 1px solid #ed1c24;
+    border-radius: 8px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.payment-option input {
+    width: auto;
+    accent-color: #ed1c24;
+}
+
+.payment-option strong {
+    font-size: 13px;
+}
+
+.payment-option small {
+    display: block;
+    color: #888;
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #292929;
+}
+
+.order-item strong {
+    font-size: 12px;
+}
+
+.order-item small {
+    display: block;
+    color: #888;
+    margin-top: 6px;
+}
+
+.order-item span {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #aaa;
+}
+
+.summary-total {
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    color: white;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.place-order {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    border: none;
+    border-radius: 6px;
+    background: #ed1c24;
+    color: white;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.place-order:hover {
+    background: #c91018;
+}
+
+.place-order:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.empty-cart {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    color: #666;
+    font-size: 11px;
+    padding: 30px;
+    border-top: 1px solid #222;
+}
+
+@media(max-width:800px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .page-title h1 {
+        font-size: 27px;
+    }
+}
+
+@media(max-width:500px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .container {
+        margin: 35px auto;
+    }
+
+    .box {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MOTO<span>PARTS</span> LK</div>
+    <a href="index.html" class="back-link">← Continue Shopping</a>
+</header>
+
+<main class="container">
+
+    <div class="page-title">
+        <h1>CHECKOUT</h1>
+        <p>Complete your information to place your order.</p>
+    </div>
+
+    <div class="checkout-layout">
+
+        <div>
+
+            <form id="checkoutForm">
+
+                <div class="box">
+                    <h2>01. Customer Information</h2>
+
+                    <div class="form-grid">
+
+                        <div class="field full">
+                            <label>FULL NAME *</label>
+                            <input type="text" id="customerName" required placeholder="Enter your full name">
+                        </div>
+
+                        <div class="field">
+                            <label>PHONE NUMBER *</label>
+                            <input type="tel" id="phone" required pattern="[0-9+() -]{9,15}" placeholder="07XXXXXXXX">
+                        </div>
+
+                        <div class="field">
+                            <label>EMAIL ADDRESS</label>
+                            <input type="email" id="email" placeholder="example@email.com">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="box">
+                    <h2>02. Delivery Address</h2>
+
+                    <div class="form-grid">
+
+                        <div class="field full">
+                            <label>HOUSE / STREET ADDRESS *</label>
+                            <textarea id="address" required placeholder="Enter your complete delivery address"></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label>CITY *</label>
+                            <input type="text" id="city" required placeholder="Your city">
+                        </div>
+
+                        <div class="field">
+                            <label>DISTRICT *</label>
+                            <input type="text" id="district" required placeholder="Your district">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="box">
+                    <h2>03. Payment Method</h2>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="Cash on Delivery" checked>
+                        <div>
+                            <strong>Cash on Delivery (COD)</strong>
+                            <small>Pay when your order is delivered.</small>
+                        </div>
+                    </label>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div>
+
+            <div class="box">
+                <h2>YOUR ORDER</h2>
+
+                <div id="orderItems">
+                    <p class="empty-cart">Loading your cart...</p>
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">Rs. 0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <strong>To be confirmed</strong>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <strong id="total">Rs. 0</strong>
+                </div>
+
+                <button type="submit" form="checkoutForm" class="place-order" id="placeOrderBtn">
+                    PLACE ORDER →
+                </button>
+
+                <p style="color:#777;font-size:10px;line-height:1.7;margin-top:15px;text-align:center">
+                    Your order will be submitted for confirmation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 MotoPartsLK. All Rights Reserved.
+</footer>
+
+<script>
+const CART_KEY = 'motoparts_cart';
+
+let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+
+function money(value) {
+    return 'Rs. ' + Number(value).toLocaleString('en-LK');
+}
+
+function renderOrder() {
+
+    const box = document.getElementById('orderItems');
+    const button = document.getElementById('placeOrderBtn');
+
+    box.innerHTML = '';
+
+    if (!cart.length) {
+
+        box.innerHTML = `
+            <p class="empty-cart">
+                Your cart is empty.<br>
+                Please add products before checkout.
+                <br><br>
+                <a href="index.html" style="color:#ed1c24">
+                    Continue Shopping →
+                </a>
+            </p>
+        `;
+
+        button.disabled = true;
+        return;
+    }
+
+    let subtotal = 0;
+
+    cart.forEach(item => {
+
+        const price = Number(item.price);
+        const quantity = Number(item.quantity);
+        const lineTotal = price * quantity;
+
+        subtotal += lineTotal;
+
+        const row = document.createElement('div');
+        row.className = 'order-item';
+
+        const name = document.createElement('strong');
+        name.textContent = item.name;
+
+        const details = document.createElement('small');
+        details.textContent = 'Qty: ' + quantity;
+
+        const info = document.createElement('div');
+        info.append(name, details);
+
+        const amount = document.createElement('span');
+        amount.textContent = money(lineTotal);
+
+        row.append(info, amount);
+        box.appendChild(row);
+
+    });
+
+    document.getElementById('subtotal').textContent = money(subtotal);
+    document.getElementById('total').textContent = money(subtotal);
+
+}
+
+document.getElementById('checkoutForm').addEventListener('submit', function(event) {
+
+    event.preventDefault();
+
+    if (!cart.length) {
+        alert('Your cart is empty!');
+        return;
+    }
+
+    alert('Checkout form is ready. Order submission will be connected to Supabase in the next step.');
+
+});
+
+renderOrder();
+</script>
+
+</body>
+</html>
+```
